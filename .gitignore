@@ -1,0 +1,3 @@
+# Kernel build output staged by the device build (EXTERNAL_KERNEL_MODULES /
+# BUILD_KERNEL copies modules and ramdisk fragments here). Never committed.
+out/
