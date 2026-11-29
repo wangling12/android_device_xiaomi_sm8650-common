@@ -223,8 +223,11 @@ SYSTEM_EXT_PRIVATE_SEPOLICY_DIRS += $(COMMON_PATH)/sepolicy/private
 BOARD_VENDOR_SEPOLICY_DIRS += $(COMMON_PATH)/sepolicy/vendor
 
 # Security patch level
-# 原值 2024-02-29 是从 Xiaomi 14 模板继承的，与 manet 305 固件不符。
-# 设备实测：ro.vendor.build.security_patch = 2026-02-01
+# manet-specific: its 305 firmware reports
+# ro.vendor.build.security_patch = 2026-02-01, so boot and vendor have to
+# advertise the same date. The 2024-02-29 value inherited from the Xiaomi 14
+# template does not match it. Another sm8650 device has to override both
+# variables in its own BoardConfig.
 BOOT_SECURITY_PATCH := 2026-02-01
 VENDOR_SECURITY_PATCH := $(BOOT_SECURITY_PATCH)
 
@@ -255,9 +258,13 @@ BOARD_MOVE_GSI_AVB_KEYS_TO_VENDOR_BOOT := true
 
 BOARD_AVB_BOOT_KEY_PATH := external/avb/test/data/testkey_rsa4096.pem
 BOARD_AVB_BOOT_ALGORITHM := SHA256_RSA4096
-# AVB rollback index：固定为 305 原厂的 2026-02-01 时间戳（1769904000），
-# 而不是 PLATFORM_SECURITY_PATCH_TIMESTAMP(2026-10)——后者高于原厂值，
-# 一旦 relock 会撞上 RPMB 里已抬高的 location，形成降级单向门。
+# AVB rollback index: pinned to the 305 stock security patch timestamp
+# (2026-02-01, 1769904000) instead of PLATFORM_SECURITY_PATCH_TIMESTAMP.
+# The platform timestamp is later than the stock value, and relocking with a
+# higher index would raise the rollback location already stored in RPMB and
+# turn a downgrade into a one-way door.
+# manet-specific: another sm8650 device has to override the
+# BOARD_AVB_*_ROLLBACK_INDEX variables in its own BoardConfig.
 AVB_ROLLBACK_INDEX_FIXED := 1769904000
 BOARD_AVB_BOOT_ROLLBACK_INDEX := $(AVB_ROLLBACK_INDEX_FIXED)
 BOARD_AVB_BOOT_ROLLBACK_INDEX_LOCATION := 4
