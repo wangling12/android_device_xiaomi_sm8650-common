@@ -51,6 +51,8 @@ on fs
     mkdir /vendor/firmware
     mount_all /vendor/etc/charger_fstab.qti --early
     mount none /vendor/firmware_mnt/image /vendor/firmware bind rec
+    mkdir /firmware 0775 root root
+    mount vfat /dev/block/by-name/modem${ro.boot.slot_suffix} /firmware ro
     wait /sys/kernel/boot_adsp/boot
     write /sys/kernel/boot_adsp/boot 1
     wait /sys/class/power_supply/battery

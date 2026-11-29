@@ -297,6 +297,7 @@ on post-fs-data
     chown system system /dev/ir_spi
 
     mkdir /data/vendor/thermal 0771 root system
+    mkdir /data/vendor/bsplog 0770 root system
     mkdir /data/vendor/thermal/config 0771 root system
 
     # add torch node for cit && mmi
