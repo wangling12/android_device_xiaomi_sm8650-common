@@ -58,8 +58,9 @@ blob_fixups: blob_fixups_user_type = {
     ): blob_fixup()
         .add_needed('libshim.so'),
     (
-        'vendor/etc/media_codecs_pinaepple.xml', 
-        'vendor/etc/media_codecs_pinaepple_vendor.xml'
+        'vendor/etc/media_codecs.xml',
+        'vendor/etc/media_codecs_pineapple.xml',
+        'vendor/etc/media_codecs_pineapple_vendor.xml',
     ): blob_fixup()
         .regex_replace('.*media_codecs_(google_audio|google_c2|google_telephony|google_video|vendor_audio).*\n', ''),
     'vendor/lib64/vendor.libdpmframework.so': blob_fixup()
