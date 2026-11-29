@@ -5,3 +5,30 @@ ro.vendor.camera.res.fmq.size               u:object_r:exported_camera_prop:s0
 # MIUI
 ro.miui.build.region                    u:object_r:exported_system_prop:s0
 ro.product.marketname                   u:object_r:exported_default_prop:s0 exact string
+
+# Audio, set by vendor_init. Names are not vendor-prefixed, so they cannot be
+# labeled from a vendor property_contexts (VTS namespace check).
+# avc: vendor_init set audio.sys.noisy.broadcast.delay
+audio.sys.noisy.broadcast.delay         u:object_r:vendor_audio_prop:s0
+# avc: vendor_init set persist.audio.button_jack.profile
+persist.audio.button_jack.profile       u:object_r:vendor_audio_prop:s0
+# avc: vendor_init set ro.qc.sdk.audio.fluencetype
+ro.qc.sdk.audio.fluencetype             u:object_r:vendor_audio_prop:s0
+# avc: vendor_init set audio.sys.offload.pstimeout.secs
+audio.sys.offload.pstimeout.secs        u:object_r:vendor_audio_prop:s0
+# avc: vendor_init set persist.audio.button_jack.switch
+persist.audio.button_jack.switch        u:object_r:vendor_audio_prop:s0
+# avc: vendor_init set persist.audio.fluence.speaker
+persist.audio.fluence.speaker           u:object_r:vendor_audio_prop:s0
+# avc: vendor_init set persist.audio.fluence.voicecall
+persist.audio.fluence.voicecall         u:object_r:vendor_audio_prop:s0
+# avc: vendor_init set persist.audio.fluence.voicecomm
+persist.audio.fluence.voicecomm         u:object_r:vendor_audio_prop:s0
+# avc: vendor_init set persist.audio.fluence.voicerec
+persist.audio.fluence.voicerec          u:object_r:vendor_audio_prop:s0
+# avc: vendor_init set ro.qc.sdk.audio.ssr
+ro.qc.sdk.audio.ssr                     u:object_r:vendor_audio_prop:s0
+# avc: vendor_init set persist.backup.ntpServer
+persist.backup.ntpServer                u:object_r:vendor_audio_prop:s0
+# avc: vendor_init set ro.mediaserver.64b.enable
+ro.mediaserver.64b.enable               u:object_r:vendor_audio_prop:s0

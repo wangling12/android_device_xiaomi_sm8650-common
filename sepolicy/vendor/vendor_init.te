@@ -2,3 +2,29 @@ set_prop(vendor_init, vendor_nfc_mi_prop)
 set_prop(vendor_init, vendor_thermal_normal_prop)
 set_prop(vendor_init, vendor_touchfeature_prop)
 set_prop(vendor_init, vendor_fp_prop)
+
+# avc: vendor_init set persist.vendor.sys.pay.ifaa
+set_prop(vendor_init, vendor_payment_security_prop)
+
+# avc: vendor_init set audio.sys.noisy.broadcast.delay,
+#      persist.audio.button_jack.profile, ro.qc.sdk.audio.fluencetype,
+#      audio.sys.offload.pstimeout.secs, persist.audio.button_jack.switch,
+#      persist.audio.fluence.{speaker,voicecall,voicecomm,voicerec}
+#      (all relabeled to vendor_audio_prop)
+set_prop(vendor_init, vendor_audio_prop)
+
+# avc: vendor_init set persist.vendor.bt.a2dp_offload_cap (relabeled to vendor_bluetooth_prop)
+set_prop(vendor_init, vendor_bluetooth_prop)
+
+# avc: vendor_init -> cgroup:file getattr (/dev/cpuctl/tasks)
+allow vendor_init cgroup:file getattr;
+
+# The new labels above (ro.qc.sdk.audio.ssr, persist.backup.ntpServer,
+# ro.mediaserver.64b.enable) are vendor_audio_prop, already covered by the
+# set_prop(vendor_init, vendor_audio_prop) at the top of this file.
+
+# avc: vendor_init read persist.dbg.keep_debugfs_mounted. libc mmaps every
+# property context file, so this read is expected and harmless.
+dontaudit vendor_init default_prop:file r_file_perms;
+# avc: vendor_init read persist.radio.restart_rild (same expected mmap read)
+dontaudit vendor_init radio_prop:file r_file_perms;

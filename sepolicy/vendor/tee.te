@@ -3,3 +3,15 @@ allow tee vendor_fingerprint_data_file:dir rw_dir_perms;
 allow tee vendor_fingerprint_data_file:file create_file_perms;
 allow tee vendor_fingerprint_data_file_fpdump:dir rw_dir_perms;
 allow tee vendor_fingerprint_data_file_fpdump:file create_file_perms;
+
+# avc: tee read write /dev/... chr_file (dev="tmpfs" ino=1494), tcontext=device.
+# Granting it is impossible: domain.te has
+#   neverallow domain device:chr_file { open read write };
+# so suppress the expected denial instead.
+dontaudit tee device:chr_file { read write };
+
+# avc: tee read /dev/block/sda,sdd (vendor_gpt_block_device) and sdb,sdc (vendor_xbl_block_device)
+allow tee vendor_gpt_block_device:blk_file r_file_perms;
+allow tee vendor_xbl_block_device:blk_file r_file_perms;
+# avc: tee read /dev/block/sdf (boot_block_device) — qseecomd probes the boot partition
+allow tee boot_block_device:blk_file r_file_perms;

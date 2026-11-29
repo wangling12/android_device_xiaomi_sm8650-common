@@ -1,0 +1,6 @@
+# avc: vendor_qrtr -> vendor_data_file:dir { add_name write } (/data/vendor/qrtr)
+allow vendor_qrtr vendor_data_file:dir { add_name write };
+
+# avc: vendor_qrtr -> vendor_data_file:file { create open setattr write }
+#      (/data/vendor/qrtr/qrtr-lookup.txt)
+allow vendor_qrtr vendor_data_file:file { create open setattr write };

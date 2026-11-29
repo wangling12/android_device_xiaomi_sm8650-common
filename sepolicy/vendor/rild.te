@@ -1,0 +1,14 @@
+# avc: rild -> default_prop:file { getattr read open map }
+#      (/dev/__properties__/u:object_r:default_prop:s0)
+# AOSP neverallow (property.te) forbids non-coredomain from reading
+# default_prop. libc mmaps every property context on lookup, so this
+# denial is expected and harmless as long as rild's real properties are
+# properly labeled. Silence it, do not allow it.
+dontaudit rild default_prop:file r_file_perms;
+
+# avc: rild -> ctl_default_prop:file { getattr read open map }
+#      (/dev/__properties__/u:object_r:ctl_default_prop:s0)
+get_prop(rild, ctl_default_prop)
+
+# avc: rild set ctl.start$qcom-sh (starts qcom-sh service)
+set_prop(rild, ctl_start_prop)

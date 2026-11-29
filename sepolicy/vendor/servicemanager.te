@@ -1,2 +1,8 @@
 allow servicemanager vendor_hal_citsensorservice_xiaomi_server:binder transfer;
 allow servicemanager vendor_hal_poweroptservice_qti:binder call;
+
+# avc: servicemanager -> hal_graphics_composer_default:binder call
+allow servicemanager hal_graphics_composer_default:binder call;
+
+# avc: hwservicemanager transfer binder to displayfeature HAL
+allow hwservicemanager vendor_hal_displayfeature_xiaomi_default:binder transfer;

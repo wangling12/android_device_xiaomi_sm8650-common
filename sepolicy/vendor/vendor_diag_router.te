@@ -1,0 +1,10 @@
+# vendor_diag-router (hyphen in the type name) is only declared inside
+# userdebug_or_eng() by device/qcom, so these rules must be guarded the same way.
+userdebug_or_eng(`
+  # avc: vendor_diag-router -> vendor_modem_data_file:dir search (/data/vendor/modem)
+  allow vendor_diag-router vendor_modem_data_file:dir search;
+
+  # avc: vendor_diag-router -> vendor_modem_data_file:fifo_file { open write }
+  #      (/data/vendor/modem/diag_logs/bootup)
+  allow vendor_diag-router vendor_modem_data_file:fifo_file { open write };
+')

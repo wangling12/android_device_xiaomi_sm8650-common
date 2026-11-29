@@ -1,0 +1,25 @@
+# avc: kernel -> vendor_file:file { open read } (/odm/firmware/vpu33_4v.mbn)
+allow kernel vendor_file:file { open read };
+
+# avc: kernel -> sepolicy_file:file getattr (plat_sepolicy.cil)
+allow kernel sepolicy_file:file r_file_perms;
+
+# avc: kernel -> system_bootstrap_lib_file:file getattr (libdl_android.so)
+allow kernel system_bootstrap_lib_file:file r_file_perms;
+
+# avc: kernel -> system_bootstrap_lib_file:dir getattr (bootstrap)
+allow kernel system_bootstrap_lib_file:dir getattr;
+
+# avc: kernel -> system_dlkm_file:dir getattr (upper)
+allow kernel system_dlkm_file:dir getattr;
+
+# avc: kernel search /vendor mount point — neverallow forbids allow
+dontaudit kernel mnt_vendor_file:dir search;
+
+# errno -13 on /vendor/firmware_mnt/image/*: kernel request_firmware_direct
+# goes through security_kernel_read_file and needs read on firmware_file.
+allow kernel firmware_file:dir r_dir_perms;
+allow kernel firmware_file:file r_file_perms;
+
+# avc: kernel net_bind_service (krfcommd)
+allow kernel self:capability net_bind_service;

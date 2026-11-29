@@ -1,0 +1,2 @@
+# avc: fsck -> vendor_custom_ab_block_device:blk_file { open read write } (/dev/block/sda29)
+allow fsck vendor_custom_ab_block_device:blk_file rw_file_perms;

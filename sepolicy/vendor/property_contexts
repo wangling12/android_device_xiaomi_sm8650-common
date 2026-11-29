@@ -153,7 +153,14 @@ persist.vendor.fingerprint.                     u:object_r:vendor_fp_prop:s0
 persist.vendor.sys.fp.info                      u:object_r:vendor_fp_info_prop:s0
 vendor.fingerprint.                             u:object_r:vendor_fp_prop:s0
 vendor.panel.display.                           u:object_r:vendor_fp_prop:s0
+# avc: vendor_touch_init_shell set vendor.panel.color. vendor_default_prop is
+# unwritable by non-init domains (neverallow), so label it next to touch_vendor.
+vendor.panel.color                              u:object_r:vendor_fp_info_prop:s0
 vendor.panel.touch_vendor                       u:object_r:vendor_fp_info_prop:s0
+# avc: vendor_touch_init_shell set vendor.panel.display and vendor.panel.vendor.
+# vendor_default_prop is unwritable by non-init domains (neverallow).
+vendor.panel.display                            u:object_r:vendor_fp_info_prop:s0
+vendor.panel.vendor                             u:object_r:vendor_fp_info_prop:s0
 
 # HVDCP
 ctl.vendor.hvdcp_opti                           u:object_r:vendor_hvdcp_opti_prop:s0
@@ -187,3 +194,11 @@ persist.vendor.touchfeature.                      u:object_r:vendor_touchfeature
 ro.vendor.touchfeature.type                       u:object_r:vendor_touchfeature_prop:s0
 ro.vendor.touch.touchscheduler.enable             u:object_r:vendor_touchfeature_prop:s0
 vendor.touchfeature.                              u:object_r:vendor_touchfeature_prop:s0
+
+# Audio properties set by vendor_init are labeled in
+# sepolicy/private/property_contexts: their names are not vendor-prefixed and
+# therefore cannot live in a vendor property_contexts (VTS namespace check).
+
+# Bluetooth (set by vendor_init; avc tcontext was the public bluetooth_prop)
+# avc: vendor_init set persist.vendor.bt.a2dp_offload_cap
+persist.vendor.bt.a2dp_offload_cap                u:object_r:vendor_bluetooth_prop:s0

@@ -1,0 +1,8 @@
+# avc: vendor_modprobe self:capability sys_nice (raising module load prio)
+allow vendor_modprobe self:capability sys_nice;
+
+# avc: vendor_modprobe -> kernel:process setsched (raising module load prio)
+allow vendor_modprobe kernel:process setsched;
+
+# avc: vendor_modprobe search /dev/block
+allow vendor_modprobe block_device:dir search;
