@@ -19,9 +19,9 @@ set_prop(vendor_init, vendor_bluetooth_prop)
 # avc: vendor_init -> cgroup:file getattr (/dev/cpuctl/tasks)
 allow vendor_init cgroup:file getattr;
 
-# The new labels above (ro.qc.sdk.audio.ssr, persist.backup.ntpServer,
-# ro.mediaserver.64b.enable) are vendor_audio_prop, already covered by the
-# set_prop(vendor_init, vendor_audio_prop) at the top of this file.
+# persist.backup.ntpServer and ro.mediaserver.64b.enable are not audio
+# properties. They are labeled vendor_public_vendor_default_prop, covered by
+# the qcom common set_prop(vendor_init, vendor_public_vendor_default_prop).
 
 # avc: vendor_init read persist.dbg.keep_debugfs_mounted. libc mmaps every
 # property context file, so this read is expected and harmless.

@@ -28,7 +28,9 @@ persist.audio.fluence.voicecomm         u:object_r:vendor_audio_prop:s0
 persist.audio.fluence.voicerec          u:object_r:vendor_audio_prop:s0
 # avc: vendor_init set ro.qc.sdk.audio.ssr
 ro.qc.sdk.audio.ssr                     u:object_r:vendor_audio_prop:s0
+
+# Non-audio properties, also set by vendor_init and not vendor-prefixed.
 # avc: vendor_init set persist.backup.ntpServer
-persist.backup.ntpServer                u:object_r:vendor_audio_prop:s0
+persist.backup.ntpServer                u:object_r:vendor_public_vendor_default_prop:s0
 # avc: vendor_init set ro.mediaserver.64b.enable
-ro.mediaserver.64b.enable               u:object_r:vendor_audio_prop:s0
+ro.mediaserver.64b.enable               u:object_r:vendor_public_vendor_default_prop:s0
