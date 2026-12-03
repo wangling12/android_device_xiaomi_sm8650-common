@@ -100,7 +100,7 @@ pm8941-pwrkey.ko
 qcom-hv-haptics.ko
 i2c-msm-geni.ko
 i3c-master-msm-geni.ko
-ir-spi.ko
+ir-spi-mi.ko
 qcom-dload-mode.ko
 qcom-pon.ko
 reboot-mode.ko
