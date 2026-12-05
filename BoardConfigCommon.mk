@@ -245,11 +245,13 @@ DEVICE_MATRIX_FILE := \
     hardware/qcom-caf/common/compatibility_matrix.xml
 
 DEVICE_MANIFEST_SKUS := pineapple
+# manifest_non_qmaa.xml / manifest_non_qmaa_extn.xml are deliberately absent:
+# the primary HAL ships them through its own vintf_fragments once it is built
+# from source, and listing them here as well declares the same soundtrigger and
+# AGM/PAL instances twice (VINTF "Conflicting FqInstance" at build time).
 DEVICE_MANIFEST_PINEAPPLE_FILES := \
     $(COMMON_PATH)/configs/vintf/manifest_xiaomi.xml \
-    $(COMMON_PATH)/configs/vintf/manifest_pineapple.xml \
-    hardware/qcom-caf/sm8650/audio/primary-hal/configs/common/manifest_non_qmaa.xml \
-    hardware/qcom-caf/sm8650/audio/primary-hal/configs/common/manifest_non_qmaa_extn.xml
+    $(COMMON_PATH)/configs/vintf/manifest_pineapple.xml
 
 # Verified Boot
 BOARD_AVB_ENABLE := true
