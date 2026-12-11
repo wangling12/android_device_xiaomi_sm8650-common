@@ -60,7 +60,7 @@ vendor/etc/models/acd/music.eai
 vendor/etc/models/acd/speech.eai
 vendor/lib64/hw/android.hardware.soundtrigger@2.3-impl.so
 vendor/lib64/hw/audio.primary.pineapple.so
-vendor/lib64/hw/gyro_fusion_interface.so
+vendor/lib64/gyro_fusion_interface.so
 vendor/lib64/lib_misound_asc.so
 vendor/lib64/libadm.so
 vendor/lib64/libar-acdb.so
@@ -473,16 +473,13 @@ odm/etc/df_default.xml
 # Displayfeature (libs)
 odm/lib64/hw/displayfeature.default.so
 odm/lib64/libadaptivehdr.so
-odm/lib64/libbarrage.so
 odm/lib64/libcolortempmode.so
 odm/lib64/libdisplaycount.so
 odm/lib64/libdisplaylog.so
 odm/lib64/libdither.so
 odm/lib64/libeyecare.so
-odm/lib64/libfcmintf.so
 odm/lib64/libflatmode.so
 odm/lib64/libfpsmonitor.so
-odm/lib64/libframecapturemanager.so
 odm/lib64/libhistprocess.so
 odm/lib64/libmi_dspp.so
 odm/lib64/libmi-stc-HW-modulate.so
@@ -498,7 +495,6 @@ odm/lib64/libsdr2hdr.so
 odm/lib64/libsre.so
 odm/lib64/libtruetone.so
 odm/lib64/libvideomode.so
-odm/lib64/vendor.xiaomi.hardware.framecapturemanager-V1-ndk.so
 vendor/bin/displayfeature
 vendor/bin/hw/vendor.xiaomi.hardware.displayfeature_aidl-service
 vendor/etc/init/vendor.xiaomi.hardware.displayfeature_aidl-service.rc
@@ -722,8 +718,6 @@ vendor/lib64/libhdcpsrm.so
 vendor/lib64/libmm-hdcpmgr.so
 
 # Hotword
-product/priv-app/HotwordEnrollmentXGoogleHEXAGON_WIDEBAND/HotwordEnrollmentXGoogleHEXAGON_WIDEBAND.apk
-product/priv-app/HotwordEnrollmentYGoogleHEXAGON_WIDEBAND/HotwordEnrollmentYGoogleHEXAGON_WIDEBAND.apk
 system_ext/etc/permissions/com.android.hotwordenrollment.common.util.xml
 system_ext/framework/com.android.hotwordenrollment.common.util.jar
 
@@ -1822,3 +1816,28 @@ vendor/lib64/vendor.qti.hardware.wifidisplaysessionl@1.0-halimpl.so
 
 # Xiaomi MAC address
 vendor/bin/nv_mac
+
+# 2026-12-12: 以下条目在 OS3.0.305.0 固件里不存在（barrage/fcmintf/framecapturemanager 属 306 或其它变体，
+# HotwordEnrollment 两个 apk 也已不在 product），保留会让 extract-files 的 -m 重新生成在 elf.py 读取缺失文件时中断：
+#   odm/lib64/libbarrage.so
+#   odm/lib64/libfcmintf.so
+#   odm/lib64/libframecapturemanager.so
+#   odm/lib64/vendor.xiaomi.hardware.framecapturemanager-V1-ndk.so
+#   product/priv-app/HotwordEnrollmentXGoogleHEXAGON_WIDEBAND/HotwordEnrollmentXGoogleHEXAGON_WIDEBAND.apk
+#   product/priv-app/HotwordEnrollmentYGoogleHEXAGON_WIDEBAND/HotwordEnrollmentYGoogleHEXAGON_WIDEBAND.apk
+
+# 2026-12-12: 这些 blob 上一版（在跑的那版）确实发布过，但不在本清单里（清单被瘦身过、
+# Android.bp 又是按旧清单生成的），重新抽取后它们从树里消失，会让相机/音频/触摸/性能
+# HIDL 直接缺件。文件从当前设备 /vendor /odm /system_ext 原样拉回，逐条在此登记。
+odm/bin/toucheventcheck
+odm/lib64/libtouchreport.so
+system_ext/lib/vendor.qti.ImsRtpService-V2-ndk.so
+vendor/bin/audioadsprpcd
+vendor/bin/mlipayd@1.1
+vendor/bin/vendor.qti.qspa-service
+vendor/etc/vintf/manifest/manifest_vendor.xiaomi.hardware.mlipay-hidl.xml
+vendor/lib64/android.hardware.camera.provider-V2-ndk_vendor.so
+vendor/lib64/libgrallocutils.so
+vendor/lib64/libmlipay@1.1.so
+vendor/lib64/vendor.xiaomi.hardware.displayfeature_aidl-V2-ndk.so
+vendor/lib64/vendor.xiaomi.hardware.mediaeventgatherservice-V1-ndk_vendor.so
