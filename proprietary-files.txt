@@ -1,5 +1,6 @@
 ## All proprietary files from this list, unless pinned and noted otherwise,
-## are from Xiaomi 14 (OS2.0.200.13.VNCCNXM). 
+## are from Redmi K70 Pro (manet) OS4.0.2.0.XNMCNXM
+## (vendor build 2026-12-03, ro.vendor.build.security_patch 2026-11-01).
 
 # ACDB
 vendor/etc/acdbdata/ffv_models/ffv__5.0.1_0.1__3.0.0_0.0__eai_2.10_enpu3.pmd

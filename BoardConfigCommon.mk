@@ -223,12 +223,13 @@ SYSTEM_EXT_PRIVATE_SEPOLICY_DIRS += $(COMMON_PATH)/sepolicy/private
 BOARD_VENDOR_SEPOLICY_DIRS += $(COMMON_PATH)/sepolicy/vendor
 
 # Security patch level
-# manet-specific: its 305 firmware reports
-# ro.vendor.build.security_patch = 2026-02-01, so boot and vendor have to
-# advertise the same date. The 2024-02-29 value inherited from the Xiaomi 14
-# template does not match it. Another sm8650 device has to override both
-# variables in its own BoardConfig.
-BOOT_SECURITY_PATCH := 2026-02-01
+# manet-specific: the vendor blobs come from Redmi K70 Pro OS4.0.2.0.XNMCNXM,
+# whose vendor partition reports ro.vendor.build.security_patch = 2026-11-01
+# (vendor build date 2026-12-03, Android 14 vendor base UKQ1.240624.001).
+# boot and vendor have to advertise the same date. The 2024-02-29 value
+# inherited from the Xiaomi 14 template does not match it. Another sm8650
+# device has to override both variables in its own BoardConfig.
+BOOT_SECURITY_PATCH := 2026-11-01
 VENDOR_SECURITY_PATCH := $(BOOT_SECURITY_PATCH)
 
 # VINTF
