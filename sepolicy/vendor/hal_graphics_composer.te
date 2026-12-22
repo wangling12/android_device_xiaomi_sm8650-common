@@ -9,6 +9,13 @@ add_service(hal_graphics_composer_default, vendor_hal_hwcextension_xiaomi_servic
 add_service(hal_graphics_composer_default, vendor_mistcdisplay_service)
 add_service(hal_graphics_composer_default, vendor_miclstc_service)
 
-get_prop(hal_graphics_composer_default, vendor_displayfeature_prop)
+# Suppress denials because the platform neverallow forbids vendor domains from reading system_prop directly.
+dontaudit hal_graphics_composer_default system_prop:file r_file_perms;
+
+# Composer sets a Xiaomi vendor.display.* property labeled vendor_displayfeature_prop.
+set_prop(hal_graphics_composer_default, vendor_displayfeature_prop)
+
+# Composer sets vendor.display.* properties.
+set_prop(hal_graphics_composer_default, vendor_display_prop)
 
 hal_client_domain(hal_graphics_composer_default, vendor_hal_displayfeature_xiaomi)

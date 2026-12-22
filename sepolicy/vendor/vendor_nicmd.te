@@ -1,0 +1,4 @@
+# The vendor nicmd daemon reads init.svc.* during startup.
+# Vendor policy cannot allow these reads because init_service_status_private_prop
+# belongs to system_internal_property_type.
+dontaudit vendor_nicmd system_internal_property_type:file r_file_perms;

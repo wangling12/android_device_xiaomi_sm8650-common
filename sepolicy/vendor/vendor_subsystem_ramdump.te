@@ -1,0 +1,4 @@
+# avc: vendor_subsystem_ramdump requests net_admin
+userdebug_or_eng(`
+    allow vendor_subsystem_ramdump self:capability net_admin;
+')

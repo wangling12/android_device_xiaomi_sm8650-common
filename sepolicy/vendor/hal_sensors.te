@@ -1,3 +1,6 @@
 allow hal_sensors_default stmvl53l5_device:chr_file { ioctl open read write };
 allow hal_sensors_default vendor_sysfs_graphics:dir r_dir_perms;
 allow hal_sensors_default vendor_sysfs_graphics:file r_file_perms;
+
+# default_prop is system internal and vendor policy cannot allow access to it.
+dontaudit hal_sensors_default system_internal_property_type:file r_file_perms;

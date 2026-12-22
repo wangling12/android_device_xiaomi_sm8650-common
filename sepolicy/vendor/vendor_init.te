@@ -19,6 +19,9 @@ set_prop(vendor_init, vendor_bluetooth_prop)
 # avc: vendor_init -> cgroup:file getattr (/dev/cpuctl/tasks)
 allow vendor_init cgroup:file getattr;
 
+# avc: vendor_init sets attributes on /sys/bus/coresight/devices/coresight-modem-diag
+allow vendor_init sysfs:lnk_file setattr;
+
 # persist.backup.ntpServer and ro.mediaserver.64b.enable are not audio
 # properties. They are labeled vendor_public_vendor_default_prop, covered by
 # the qcom common set_prop(vendor_init, vendor_public_vendor_default_prop).

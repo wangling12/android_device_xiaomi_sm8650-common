@@ -8,3 +8,6 @@ allow vendor_hal_gnss_qti dmabuf_system_heap_device:chr_file { read };
 
 get_prop(vendor_hal_gnss_qti, vendor_sensors_prop)
 get_prop(vendor_hal_gnss_qti, vendor_qc_aon_prop)
+
+# default_prop is system internal and vendor policy cannot allow access to it.
+dontaudit vendor_hal_gnss_qti system_internal_property_type:file r_file_perms;
